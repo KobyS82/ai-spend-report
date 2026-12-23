@@ -1,0 +1,229 @@
+{
+  "name": "AI spend weekly report",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -16
+      ],
+      "id": "94daa85d-caa6-455b-b4bd-dcc67b835c7e",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "848370df-977f-4e06-913f-981867858df6",
+              "name": "as_of",
+              "value": "2026-12-14",
+              "type": "string"
+            },
+            {
+              "id": "096c8226-9c5d-4a04-b211-af7d57cebe30",
+              "name": "monthly_cap",
+              "value": 40,
+              "type": "number"
+            },
+            {
+              "id": "6fe7393d-08af-48fb-9a36-594435623892",
+              "name": "warn_at_percent",
+              "value": 80,
+              "type": "number"
+            },
+            {
+              "id": "c9fa24ba-8223-489f-84c3-0d037aca33d9",
+              "name": "cheap_tasks",
+              "value": "lead scoring, summaries, support replies",
+              "type": "string"
+            },
+            {
+              "id": "49bc52f7-08d6-4996-9611-376d2384b812",
+              "name": "loop_runs",
+              "value": 5,
+              "type": "number"
+            },
+            {
+              "id": "4b24ed76-5e97-4d64-896d-3827638f0a92",
+              "name": "expensive_model",
+              "value": "claude-opus-5-5",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        80
+      ],
+      "id": "860fda95-9208-4c53-9ff7-ff05b74a7b44",
+      "name": "Settings"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "",
+          "mode": "list",
+          "cachedResultName": "ai_usage"
+        },
+        "returnAll": true
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        448,
+        80
+      ],
+      "id": "221e9a85-6025-4b8e-a2d4-8238e42654ec",
+      "name": "Get row(s)"
+    },
+    {
+      "parameters": {
+        "jsCode": "const s = $('Settings').first().json;\nconst today = s.as_of ? new Date(s.as_of) : new Date();\nconst daysAgo = n => new Date(today.getTime() - n * 86400000).toISOString().slice(0, 10);\n\nconst start = daysAgo(7);\nconst end = daysAgo(1);\nconst monthStart = end.slice(0, 8) + '01';\n\nconst rows = $input.all().map(i => i.json);\nconst between = from => rows.filter(r => String(r.date).slice(0, 10) >= from && String(r.date).slice(0, 10) <= end);\nconst sum = list => list.reduce((total, r) => total + Number(r.cost_usd), 0);\n\nconst week = between(start);\nconst monthSpend = sum(between(monthStart));\n\nconst groupBy = field => {\n  const groups = {};\n  for (const r of week) {\n    const key = r[field];\n    groups[key] = groups[key] || { runs: 0, spend: 0 };\n    groups[key].runs += 1;\n    groups[key].spend += Number(r.cost_usd);\n  }\n  return groups;\n};\n\nconst warnings = [];\n\nconst repeats = {};\nfor (const r of week) {\n  const key = [String(r.date).slice(0, 10), r.user, r.task, r.model, r.input_tokens].join(' | ');\n  repeats[key] = repeats[key] || [];\n  repeats[key].push(r);\n}\nfor (const [key, list] of Object.entries(repeats)) {\n  if (list.length >= s.loop_runs) {\n    const [date, user, task, model, tokens] = key.split(' | ');\n    warnings.push(`Possible loop: ${user} ran ${task} on ${model} ${list.length} times on ${date}, with the same input size each time (${tokens} tokens), $${sum(list).toFixed(2)}`);\n  }\n}\n\nconst cheapTasks = s.cheap_tasks.split(',').map(t => t.trim());\nconst wrong = week.filter(r => r.model === s.expensive_model && cheapTasks.includes(r.task));\nfor (const user of new Set(wrong.map(r => r.user))) {\n  const list = wrong.filter(r => r.user === user);\n  warnings.push(`Expensive model on a cheap task: ${user}, ${list.length} run${list.length === 1 ? '' : 's'}, $${sum(list).toFixed(2)}`);\n}\n\nif (monthSpend / s.monthly_cap * 100 >= s.warn_at_percent) {\n  warnings.push(`Near the cap: $${monthSpend.toFixed(2)} of $${s.monthly_cap}`);\n}\n\nreturn [{ json: {\n  start,\n  end,\n  week_runs: week.length,\n  week_spend: sum(week),\n  month_spend: monthSpend,\n  cap_percent: monthSpend / s.monthly_cap * 100,\n  by_task: groupBy('task'),\n  by_user: groupBy('user'),\n  by_model: groupBy('model'),\n  warnings\n} }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        672,
+        80
+      ],
+      "id": "211cdee5-5a1c-47c3-b331-2e06bd4a43eb",
+      "name": "Totals"
+    },
+    {
+      "parameters": {
+        "jsCode": "const r = $input.first().json;\nconst cap = $('Settings').first().json.monthly_cap;\nconst money = n => '$' + n.toFixed(2);\n\nconst table = (title, groups) => {\n  const lines = Object.entries(groups)\n    .sort((a, b) => b[1].spend - a[1].spend)\n    .map(([name, g]) => `<tr><td>${name}</td><td>${g.runs}</td><td>${money(g.spend)}</td></tr>`);\n  return `<h3>${title}</h3><table border=\"1\" cellpadding=\"4\"><tr><th>Name</th><th>Runs</th><th>Spend</th></tr>${lines.join('')}</table>`;\n};\n\nconst alerts = r.warnings.length\n  ? `<ul>${r.warnings.map(w => `<li>${w}</li>`).join('')}</ul>`\n  : '<p>No warnings.</p>';\n\nreturn [{ json: {\n  subject: `AI spend ${r.start} to ${r.end}: ${money(r.week_spend)}, warnings: ${r.warnings.length}`,\n  html: `<p>Week: <b>${money(r.week_spend)}</b> over ${r.week_runs} runs.</p>\n<p>Month so far: ${money(r.month_spend)} of ${money(cap)} (${r.cap_percent.toFixed(1)}%).</p>\n<h3>Needs attention</h3>${alerts}\n${table('By task', r.by_task)}\n${table('By person', r.by_user)}\n${table('By model', r.by_model)}`\n} }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        896,
+        80
+      ],
+      "id": "4367515f-b36c-4256-9365-52d8b011db1e",
+      "name": "Write email"
+    },
+    {
+      "parameters": {
+        "fromEmail": "you@example.com",
+        "toEmail": "you@example.com",
+        "subject": "={{ $json.subject }}",
+        "html": "={{ $json.html }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1120,
+        80
+      ],
+      "id": "ae7a7473-2421-4fea-8825-9f45f7913d90",
+      "name": "Send an Email"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        176
+      ],
+      "id": "96b9f096-5160-4c44-84e2-a500b3d46685",
+      "name": "Schedule Trigger"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Settings": {
+      "main": [
+        [
+          {
+            "node": "Get row(s)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s)": {
+      "main": [
+        [
+          {
+            "node": "Totals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Totals": {
+      "main": [
+        [
+          {
+            "node": "Write email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write email": {
+      "main": [
+        [
+          {
+            "node": "Send an Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  }
+}

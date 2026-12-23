@@ -1,0 +1,93 @@
+date,user,task,model,input_tokens,output_tokens,cost_usd
+2026-11-02,lena.leadley,lead scoring,claude-haiku-5-5,200000,16000,0.0280
+2026-11-02,andy.adsworth,ad copy,claude-opus-5-5,120000,45000,1.3800
+2026-11-03,sam.supporto,support replies,claude-haiku-5-5,160000,15000,0.0235
+2026-11-03,erin.emailson,email drafts,claude-opus-5-5,100000,30000,1.0000
+2026-11-04,sumi.summers,summaries,claude-haiku-5-5,260000,18000,0.0350
+2026-11-04,sam.supporto,lead scoring,claude-haiku-5-5,185000,15000,0.0260
+2026-11-05,lena.leadley,lead scoring,claude-haiku-5-5,190000,15000,0.0265
+2026-11-05,andy.adsworth,ad copy,claude-opus-5-5,110000,40000,1.2400
+2026-11-06,erin.emailson,email drafts,claude-haiku-5-5,90000,27000,0.0225
+2026-11-06,sam.supporto,support replies,claude-haiku-5-5,150000,14000,0.0220
+2026-11-09,lena.leadley,lead scoring,claude-haiku-5-5,210000,17000,0.0295
+2026-11-09,andy.adsworth,ad copy,claude-opus-5-5,125000,50000,1.5000
+2026-11-10,sam.supporto,support replies,claude-haiku-5-5,170000,16000,0.0250
+2026-11-10,erin.emailson,email drafts,claude-opus-5-5,96000,28000,0.9440
+2026-11-11,sumi.summers,summaries,claude-haiku-5-5,250000,17000,0.0335
+2026-11-11,sam.supporto,lead scoring,claude-haiku-5-5,192000,15000,0.0267
+2026-11-12,lena.leadley,lead scoring,claude-haiku-5-5,195000,16000,0.0275
+2026-11-12,andy.adsworth,ad copy,claude-opus-5-5,115000,42000,1.3000
+2026-11-13,erin.emailson,email drafts,claude-haiku-5-5,95000,28000,0.0235
+2026-11-13,sam.supporto,support replies,claude-haiku-5-5,155000,14000,0.0225
+2026-11-16,lena.leadley,lead scoring,claude-opus-5-5,205000,16000,1.1400
+2026-11-16,andy.adsworth,ad copy,claude-opus-5-5,130000,46000,1.4400
+2026-11-17,sam.supporto,support replies,claude-haiku-5-5,165000,15000,0.0240
+2026-11-17,erin.emailson,email drafts,claude-opus-5-5,104000,31000,1.0360
+2026-11-18,sumi.summers,summaries,claude-haiku-5-5,270000,19000,0.0365
+2026-11-18,sam.supporto,lead scoring,claude-haiku-5-5,201000,16000,0.0281
+2026-11-19,lena.leadley,lead scoring,claude-opus-5-5,198000,15000,1.0920
+2026-11-19,andy.adsworth,ad copy,claude-opus-5-5,105000,38000,1.1800
+2026-11-20,erin.emailson,email drafts,claude-haiku-5-5,88000,26000,0.0218
+2026-11-20,sam.supporto,support replies,claude-haiku-5-5,158000,15000,0.0233
+2026-11-23,lena.leadley,lead scoring,claude-opus-5-5,212000,17000,1.1880
+2026-11-23,andy.adsworth,ad copy,claude-opus-5-5,120000,48000,1.4400
+2026-11-23,andy.adsworth,ad copy,claude-opus-5-5,90000,35000,1.0600
+2026-11-23,andy.adsworth,ad copy,claude-opus-5-5,150000,60000,1.8000
+2026-11-23,andy.adsworth,ad copy,claude-opus-5-5,135000,52000,1.5800
+2026-11-24,sam.supporto,support replies,claude-haiku-5-5,240000,22000,0.0350
+2026-11-24,erin.emailson,email drafts,claude-opus-5-5,98000,29000,0.9720
+2026-11-25,sumi.summers,summaries,claude-haiku-5-5,245000,17000,0.0330
+2026-11-25,sam.supporto,lead scoring,claude-haiku-5-5,188000,15000,0.0263
+2026-11-30,lena.leadley,lead scoring,claude-opus-5-5,202000,16000,1.1280
+2026-11-30,andy.adsworth,ad copy,claude-opus-5-5,118000,44000,1.3520
+2026-12-01,sam.supporto,support replies,claude-haiku-5-5,230000,21000,0.0335
+2026-12-01,erin.emailson,email drafts,claude-opus-5-5,102000,30000,1.0080
+2026-12-02,sumi.summers,summaries,claude-haiku-5-5,265000,18000,0.0355
+2026-12-02,sam.supporto,lead scoring,claude-haiku-5-5,196000,16000,0.0276
+2026-12-03,lena.leadley,lead scoring,claude-opus-5-5,194000,15000,1.0760
+2026-12-03,andy.adsworth,ad copy,claude-opus-5-5,122000,47000,1.4280
+2026-12-04,erin.emailson,email drafts,claude-haiku-5-5,92000,28000,0.0232
+2026-12-04,sam.supporto,support replies,claude-haiku-5-5,180000,17000,0.0265
+2026-12-07,lena.leadley,lead scoring,claude-opus-5-5,208000,17000,1.1720
+2026-12-07,andy.adsworth,ad copy,claude-opus-5-5,115000,43000,1.3200
+2026-12-08,sam.supporto,support replies,claude-haiku-5-5,175000,16000,0.0255
+2026-12-08,erin.emailson,email drafts,claude-opus-5-5,104000,30200,1.0200
+2026-12-08,erin.emailson,email drafts,claude-opus-5-5,104000,29400,1.0040
+2026-12-08,erin.emailson,email drafts,claude-opus-5-5,104000,30700,1.0300
+2026-12-08,erin.emailson,email drafts,claude-opus-5-5,104000,29900,1.0140
+2026-12-08,erin.emailson,email drafts,claude-opus-5-5,104000,29100,0.9980
+2026-12-08,erin.emailson,email drafts,claude-opus-5-5,104000,30500,1.0260
+2026-12-08,erin.emailson,email drafts,claude-opus-5-5,104000,29600,1.0080
+2026-12-08,erin.emailson,email drafts,claude-opus-5-5,104000,30000,1.0160
+2026-12-08,erin.emailson,email drafts,claude-opus-5-5,104000,30800,1.0320
+2026-12-08,erin.emailson,email drafts,claude-opus-5-5,104000,29300,1.0020
+2026-12-08,erin.emailson,email drafts,claude-opus-5-5,104000,29800,1.0120
+2026-12-08,erin.emailson,email drafts,claude-opus-5-5,104000,30300,1.0220
+2026-12-08,erin.emailson,email drafts,claude-opus-5-5,104000,29500,1.0060
+2026-12-08,erin.emailson,email drafts,claude-opus-5-5,104000,30600,1.0280
+2026-12-08,erin.emailson,email drafts,claude-opus-5-5,104000,29200,1.0000
+2026-12-08,erin.emailson,email drafts,claude-opus-5-5,104000,30100,1.0180
+2026-12-08,erin.emailson,email drafts,claude-opus-5-5,104000,29700,1.0100
+2026-12-08,erin.emailson,email drafts,claude-opus-5-5,104000,30400,1.0240
+2026-12-09,sumi.summers,summaries,claude-haiku-5-5,255000,18000,0.0345
+2026-12-09,sam.supporto,lead scoring,claude-haiku-5-5,203000,16000,0.0283
+2026-12-10,lena.leadley,lead scoring,claude-opus-5-5,200000,16000,1.1200
+2026-12-10,andy.adsworth,ad copy,claude-opus-5-5,125000,45000,1.4000
+2026-12-11,erin.emailson,email drafts,claude-haiku-5-5,97000,29000,0.0242
+2026-12-11,sam.supporto,support replies,claude-haiku-5-5,168000,15000,0.0243
+2026-12-14,lena.leadley,lead scoring,claude-opus-5-5,204000,16000,1.1360
+2026-12-14,andy.adsworth,ad copy,claude-opus-5-5,128000,49000,1.4920
+2026-12-15,sam.supporto,support replies,claude-haiku-5-5,182000,17000,0.0267
+2026-12-15,erin.emailson,email drafts,claude-opus-5-5,99000,29000,0.9760
+2026-12-16,sumi.summers,summaries,claude-haiku-5-5,275000,19000,0.0370
+2026-12-16,sam.supporto,lead scoring,claude-haiku-5-5,194000,15000,0.0269
+2026-12-17,lena.leadley,lead scoring,claude-opus-5-5,197000,15000,1.0880
+2026-12-17,andy.adsworth,ad copy,claude-opus-5-5,112000,41000,1.2680
+2026-12-18,erin.emailson,email drafts,claude-haiku-5-5,93000,27000,0.0228
+2026-12-18,sam.supporto,support replies,claude-haiku-5-5,190000,18000,0.0280
+2026-12-21,lena.leadley,lead scoring,claude-opus-5-5,190000,15000,1.0600
+2026-12-21,andy.adsworth,ad copy,claude-opus-5-5,110000,40000,1.2400
+2026-12-22,sam.supporto,support replies,claude-haiku-5-5,210000,20000,0.0310
+2026-12-22,erin.emailson,email drafts,claude-opus-5-5,94000,27000,0.9160
+2026-12-23,sumi.summers,summaries,claude-haiku-5-5,230000,16000,0.0310
+2026-12-23,sam.supporto,lead scoring,claude-haiku-5-5,180000,14000,0.0250
