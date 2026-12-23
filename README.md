@@ -7,6 +7,22 @@ All data in this repo is fake.
 
 ![Sample report](screenshots/email.png)
 
+## Demo video
+
+[Watch the demo (34 seconds)](video/demo.mp4)
+
+<details><summary>Transcript (the video has captions and no sound)</summary>
+
+- 0:00 A weekly AI-spend report built in n8n. All data is fake
+- 0:04 The input: a log of AI usage, one row per batch run
+- 0:08 Settings holds the budget and the rules
+- 0:11 Change them here, with no code edits
+- 0:14 One run reads 92 rows, totals them and sends an email
+- 0:22 Two warnings: a likely loop, and a costly model on a cheap task
+- 0:29 Then spend by task, person and model
+
+</details>
+
 ## The problem
 When a team pays for AI by the token, a stuck script or the wrong model can run for weeks before anyone sees the bill.
 
